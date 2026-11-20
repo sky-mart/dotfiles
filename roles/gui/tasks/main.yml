@@ -476,7 +476,7 @@
       when: kb_layout_udev_rule.changed
       changed_when: false
 
-- name: Configure autorandr post-switch hook
+- name: Configure autorandr
   block:
     - name: Create autorandr configuration directory
       ansible.builtin.file:
@@ -489,6 +489,27 @@
         src: autorandr-postswitch.sh
         dest: ~/.config/autorandr/postswitch
         mode: "0755"
+
+    - name: Create autorandr systemd override directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/autorandr.service.d
+        state: directory
+        mode: "0755"
+      become: true
+
+    - name: Install autorandr resume override
+      ansible.builtin.copy:
+        src: autorandr-resume.conf
+        dest: /etc/systemd/system/autorandr.service.d/resume.conf
+        mode: "0644"
+      become: true
+
+    - name: Enable autorandr on resume
+      ansible.builtin.systemd:
+        name: autorandr.service
+        enabled: true
+        daemon_reload: true
+      become: true
 
     - name: Remove duplicate autorandr hotplug user service
       ansible.builtin.file:
