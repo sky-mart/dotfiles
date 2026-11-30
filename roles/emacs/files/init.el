@@ -80,6 +80,8 @@
 (setq require-final-newline t)
 
 ;; C-x, C-c, C-v for cut, copy, paste
+(setq cua-delete-copy-to-register-0 nil
+      delete-selection-save-to-register nil)
 (cua-mode t)
 
 (setq apropos-sort-by-scores t) ; Sort apropos results by relevancy

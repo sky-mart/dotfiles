@@ -1,6 +1,26 @@
 (require 'org)
 (require 'org-crypt)
 
+;; Use desktop Nord accents in dark mode and Doom Nord Light's darker accents in light mode.
+(pcase-dolist (`(,faces ,attribute ,dark ,light)
+               '(((org-document-title org-level-1 org-level-5 org-link
+                   org-agenda-date-today) :foreground "#88C0D0" "#3B6EA8")
+                 ((org-level-2 org-level-6 org-agenda-date-weekend)
+                  :foreground "#81A1C1" "#4C566A")
+                 ((org-level-3 org-level-7 org-date org-agenda-date)
+                  :foreground "#8FBCBB" "#2C7088")
+                 ((org-level-4 org-level-8 org-table)
+                  :foreground "#B48EAD" "#842879")
+                 ((org-todo) :foreground "#EBCB8B" "#AC4426")
+                 ((org-done) :foreground "#A3BE8C" "#4F894C")
+                 ((org-headline-done org-tag org-block-begin-line)
+                  :foreground "#9099AB" "#4C566A")
+                 ((org-block) :background "#3B4252" "#D8DEE9")))
+  (dolist (face faces)
+    (face-spec-set face
+                   `((((background light)) (,attribute ,light))
+                     (t (,attribute ,dark))))))
+
 (defvar mart/notes-dir "~/notes")
 (defvar mart/inbox-note "inbox")
 (defvar mart/work-note "tfh")
