@@ -484,6 +484,20 @@
         state: directory
         mode: "0755"
 
+    - name: Check for a saved mobile autorandr profile
+      ansible.builtin.stat:
+        path: ~/.config/autorandr/mobile/config
+      register: autorandr_mobile_profile
+
+    - name: Use an XRandR transform for mobile autorandr scaling
+      ansible.builtin.replace:
+        path: ~/.config/autorandr/mobile/config
+        regexp: '^scale 0\.5x0\.5$'
+        replace: |-
+          filter bilinear
+          transform 0.500000,0.000000,0.000000,0.000000,0.500000,0.000000,0.000000,0.000000,1.000000
+      when: autorandr_mobile_profile.stat.isreg | default(false)
+
     - name: Install autorandr post-switch hook
       ansible.builtin.copy:
         src: autorandr-postswitch.sh
