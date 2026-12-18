@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+suspend_delay=600
+if [[ -r ~/.config/lock-suspend-delay ]]; then
+    read -r suspend_delay < ~/.config/lock-suspend-delay
+fi
+
 # Keep the wrapper alive so unlocking can cancel the suspend timer.
 cleanup() {
     kill "$suspend_pid" 2>/dev/null || true
@@ -55,7 +60,7 @@ fi
 (
     trap - EXIT
     trap 'kill "$sleep_pid" 2>/dev/null; exit 0' TERM INT HUP
-    sleep 600 & # 10 minutes
+    sleep "$suspend_delay" &
     sleep_pid=$!
     wait "$sleep_pid" || exit
     if kill -0 "$locker_pid" 2>/dev/null; then

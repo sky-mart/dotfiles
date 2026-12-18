@@ -253,6 +253,18 @@
     dest: ~/.local/bin/bt-devices.sh
     mode: "0644"
 
+- name: Configure idle delay before screen lock
+  ansible.builtin.copy:
+    content: "{{ idle_lock_delay_seconds | default(900) }}\n"
+    dest: ~/.config/idle-lock-delay
+    mode: "0644"
+
+- name: Configure delay from screen lock to suspend
+  ansible.builtin.copy:
+    content: "{{ lock_suspend_delay_seconds | default(600) }}\n"
+    dest: ~/.config/lock-suspend-delay
+    mode: "0644"
+
 - name: Install lock screen script
   ansible.builtin.include_tasks:
     file: "{{ playbook_dir }}/tasks/link_or_copy.yml"
