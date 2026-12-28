@@ -90,7 +90,7 @@ for bat in /sys/class/power_supply/*; do
         detail=${status:-Unknown}
     fi
     if [[ ${BLOCK_BUTTON:-} == 1 ]]; then
-        notify-send --app-name="Battery" "Battery ${bat##*/} · $capacity%" "$detail" >/dev/null 2>&1
+        dunstify -a Battery -i battery "Battery ${bat##*/} · $capacity%" "$detail"
     fi
     printf "%s<span size='large'>%s</span> %s%%%s" "$separator" "$(battery_icon "$capacity")" "$capacity" "$bolt"
     separator="  "

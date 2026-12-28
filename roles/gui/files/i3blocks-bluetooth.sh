@@ -32,7 +32,7 @@ case "${BLOCK_BUTTON:-}" in
         battery=$(bluetoothctl info "$mac" 2>/dev/null | sed -n 's/.*Battery Percentage:.*(\([0-9][0-9]*\)).*/\1/p')
         battery_text="Battery level unavailable"
         [ -n "$battery" ] && battery_text="${battery}%"
-        notify-send --app-name="Bluetooth" "Bluetooth battery: $dev" "$battery_text" >/dev/null 2>&1
+        dunstify -a Bluetooth "Bluetooth battery: $dev" "$battery_text" >/dev/null 2>&1
         ;;
     3)
         if [ -n "$card" ]; then
